@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heightmap Studio — photo to CNC relief</title>
+<style>
+:root{--stone:#2f3a3d;--panel:#e9ece8;--ink:#1d2628;--teak:#a4622b;--teal:#1f7a74}
+*{box-sizing:border-box}body{margin:0;font:14px/1.4 "Segoe UI",system-ui,sans-serif;background:var(--stone);color:var(--ink);display:grid;grid-template-columns:1fr 310px;height:100vh}
+main{position:relative;min-width:0;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#e9ece8}
+#view canvas{display:block}#c2d{max-width:96%;max-height:96vh;cursor:grab}#v3{position:absolute;inset:0;display:none}
+aside{background:var(--panel);padding:14px;overflow:auto}h1{font:700 22px Georgia,serif;margin:0 0 10px}
+button,.file{width:100%;padding:10px;margin:4px 0;border:0;border-bottom:3px solid #0005;border-radius:6px;background:var(--teal);color:#fff;font-weight:700;cursor:pointer;display:block;text-align:center}
+button:active{border-bottom-width:0;transform:translateY(3px)}.go{background:var(--teak)}.tabs{display:flex;gap:4px}.tabs button{background:var(--stone)}.tabs .on{background:var(--teak)}
+label{display:grid;grid-template-columns:110px 1fr 36px;gap:6px;align-items:center;margin:5px 0}input[type=range]{width:100%}select{grid-column:2/4}#msg{min-height:20px;font-weight:600}
+@media(max-width:700px){body{grid-template-columns:1fr;grid-template-rows:55vh auto;height:auto}}
+</style></head><body>
+<main><p id="hint">Open a photo to start. A plain background works best.</p><canvas id="c2d"></canvas><div id="v3"></div></main>
+<aside><h1>Heightmap Studio</h1>
+<div class="tabs"><button data-t="img" class="on">Image</button><button data-t="hm">Heightmap</button><button data-t="3d">3D view</button></div>
+<label class="file" style="display:block">Open image<input id="file" type="file" accept="image/*" hidden></label>
+<label>Size<select id="size"><option>1024</option><option selected>2048</option><option>4096</option></select></label>
+<button id="make" class="go">Create heightmap</button><p id="msg" role="status"></p>
+<div id="ctl"></div>
+<button id="png">Save 16-bit PNG</button><button id="stl">Save STL</button>
+</aside>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="app.js"></script>
+</body></html>
